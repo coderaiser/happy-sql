@@ -1,3 +1,8 @@
+2026.12.09, v2.11.0
+
+feature:
+- 42727ee happy-sql: printer: indent WITH body and multi-clause OVER
+
 2026.12.09, v2.10.1
 
 fix:
