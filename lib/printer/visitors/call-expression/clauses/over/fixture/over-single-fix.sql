@@ -1,0 +1,2 @@
+SELECT COUNT(*) OVER (ORDER BY id)
+FROM t

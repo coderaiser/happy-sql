@@ -314,11 +314,36 @@ test('happy-sql: roundtrip: lastval', (t) => {
 
 test('happy-sql: roundtrip: withNamed select', (t) => {
     const source = montag`
-        WITH recent AS (SELECT id
-        FROM users
-        WHERE kind = 'const')
+        WITH recent AS (
+            SELECT id
+            FROM users
+            WHERE kind = 'const'
+        )
         SELECT id
         FROM recent
+    `;
+    
+    const ast = parseSql(source);
+    const result = printSql(ast);
+    const expected = `${source}\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});
+
+test('happy-sql: roundtrip: withNamed over', (t) => {
+    const source = montag`
+        WITH numbered AS (
+            SELECT u.name, p.title, ROW_NUMBER() OVER (
+                PARTITION BY u.id
+                ORDER BY p.created_at DESC, p.id DESC
+            ) AS rn
+            FROM posts AS p
+            JOIN users AS u ON u.id = p.user_id
+        )
+        SELECT name, title
+        FROM numbered
+        WHERE rn = 1
     `;
     
     const ast = parseSql(source);
@@ -1118,7 +1143,10 @@ test('happy-sql: roundtrip: union distinct', (t) => {
 
 test('happy-sql: roundtrip: window over', (t) => {
     const source = montag`
-        SELECT id, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY id)
+        SELECT id, ROW_NUMBER() OVER (
+            PARTITION BY kind
+            ORDER BY id
+        )
         FROM users
     `;
     
@@ -1496,8 +1524,10 @@ test('happy-sql: roundtrip: replace into', (t) => {
 
 test('happy-sql: roundtrip: with cte', (t) => {
     const source = montag`
-        WITH cte AS (SELECT id
-        FROM u)
+        WITH cte AS (
+            SELECT id
+            FROM u
+        )
         SELECT *
         FROM cte
     `;
@@ -2340,7 +2370,7 @@ test('happy-sql: round-trip: over window frame', (t) => {
     const ast = parseSql(source);
     const result = printSql(ast);
     
-    t.equal(result, 'SELECT COUNT(*) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)\nFROM t\n');
+    t.equal(result, 'SELECT COUNT(*) OVER (\n    ORDER BY id\n    ROWS BETWEEN 1 PRECEDING AND CURRENT ROW\n)\nFROM t\n');
     t.end();
 });
 
@@ -2603,7 +2633,7 @@ test('happy-sql: round-trip: over window frame unbounded preceding', (t) => {
     const ast = parseSql(source);
     const result = printSql(ast);
     
-    t.equal(result, 'SELECT COUNT(*) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)\nFROM t\n');
+    t.equal(result, 'SELECT COUNT(*) OVER (\n    ORDER BY id\n    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n)\nFROM t\n');
     t.end();
 });
 
@@ -2613,7 +2643,7 @@ test('happy-sql: round-trip: over window frame unbounded following', (t) => {
     const ast = parseSql(source);
     const result = printSql(ast);
     
-    t.equal(result, 'SELECT COUNT(*) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND UNBOUNDED FOLLOWING)\nFROM t\n');
+    t.equal(result, 'SELECT COUNT(*) OVER (\n    ORDER BY id\n    ROWS BETWEEN 1 PRECEDING AND UNBOUNDED FOLLOWING\n)\nFROM t\n');
     t.end();
 });
 
