@@ -1,0 +1,1 @@
+SELECT SUM(amount) OVER (PARTITION BY kind) AS s FROM t

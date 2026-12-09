@@ -1,0 +1,1 @@
+SELECT COUNT(*) FILTER (WHERE x > 1) AS n FROM t

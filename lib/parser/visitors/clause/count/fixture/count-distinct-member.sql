@@ -1,0 +1,1 @@
+SELECT COUNT(DISTINCT p.id) FROM posts p
