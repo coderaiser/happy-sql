@@ -1,0 +1,1 @@
+ALTER PROCEDURE p() OWNER TO bob

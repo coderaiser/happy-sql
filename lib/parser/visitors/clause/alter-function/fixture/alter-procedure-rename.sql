@@ -1,0 +1,1 @@
+ALTER PROCEDURE p(int) RENAME TO q;
