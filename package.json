@@ -59,7 +59,8 @@
     "#parser/clause/domain": "./lib/parser/visitors/clause/domain/domain.js",
     "#parser/clause/policy": "./lib/parser/visitors/clause/policy/policy.js",
     "#parser/clause/execute": "./lib/parser/visitors/clause/execute/execute.js",
-    "#parser/clause/drop-routine": "./lib/parser/visitors/clause/drop-routine/drop-routine.js"
+    "#parser/clause/drop-routine": "./lib/parser/visitors/clause/drop-routine/drop-routine.js",
+    "#parser/clause/alter-function": "./lib/parser/visitors/clause/alter-function/alter-function.js"
   },
   "scripts": {
     "test": "madrun test",
