@@ -354,6 +354,36 @@ test('happy-sql: roundtrip: withNamed over', (t) => {
     t.end();
 });
 
+test('happy-sql: roundtrip: transaction', (t) => {
+    const source = montag`
+        BEGIN;
+        INSERT INTO posts (user_id, title) VALUES (1, 'тест');
+        COMMIT;
+    `;
+    
+    const ast = parseSql(source);
+    const result = printSql(ast);
+    const expected = `${source}\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});
+
+test('happy-sql: roundtrip: transaction modes', (t) => {
+    const source = montag`
+        BEGIN ISOLATION LEVEL SERIALIZABLE, READ ONLY;
+        SELECT 1;
+        COMMIT AND CHAIN;
+    `;
+    
+    const ast = parseSql(source);
+    const result = printSql(ast);
+    const expected = `${source}\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});
+
 test('happy-sql: roundtrip: withRecursive', (t) => {
     const source = montag`
         WITH RECURSIVE
