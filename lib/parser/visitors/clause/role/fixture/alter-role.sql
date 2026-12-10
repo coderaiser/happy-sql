@@ -1,0 +1,1 @@
+ALTER ROLE alice WITH LOGIN;

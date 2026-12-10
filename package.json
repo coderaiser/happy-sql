@@ -50,7 +50,16 @@
     "#parser/clause/create-extension": "./lib/parser/visitors/clause/create-extension/create-extension.js",
     "#parser/clause/create-schema": "./lib/parser/visitors/clause/create-schema/create-schema.js",
     "#parser/clause/grant": "./lib/parser/visitors/clause/grant/grant.js",
-    "#parser/clause/merge": "./lib/parser/visitors/clause/merge/merge.js"
+    "#parser/clause/merge": "./lib/parser/visitors/clause/merge/merge.js",
+    "#parser/clause/comment": "./lib/parser/visitors/clause/comment/comment.js",
+    "#parser/clause/call": "./lib/parser/visitors/clause/call/call.js",
+    "#parser/clause/refresh-materialized-view": "./lib/parser/visitors/clause/refresh-materialized-view/refresh-materialized-view.js",
+    "#parser/clause/create-type": "./lib/parser/visitors/clause/create-type/create-type.js",
+    "#parser/clause/role": "./lib/parser/visitors/clause/role/role.js",
+    "#parser/clause/domain": "./lib/parser/visitors/clause/domain/domain.js",
+    "#parser/clause/policy": "./lib/parser/visitors/clause/policy/policy.js",
+    "#parser/clause/execute": "./lib/parser/visitors/clause/execute/execute.js",
+    "#parser/clause/drop-routine": "./lib/parser/visitors/clause/drop-routine/drop-routine.js"
   },
   "scripts": {
     "test": "madrun test",

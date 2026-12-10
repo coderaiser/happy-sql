@@ -1,0 +1,4 @@
+MERGE INTO t
+USING s
+ON t.id = s.id
+WHEN MATCHED AND s.x > 1 THEN DELETE

@@ -1,0 +1,1 @@
+COMMENT ON TRIGGER tr ON t IS 'x'

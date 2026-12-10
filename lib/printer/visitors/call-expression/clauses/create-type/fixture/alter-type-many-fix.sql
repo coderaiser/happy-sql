@@ -1,0 +1,1 @@
+ALTER TYPE t ADD VALUE 'a', ADD VALUE 'b'

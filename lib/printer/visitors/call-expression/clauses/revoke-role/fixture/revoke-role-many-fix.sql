@@ -1,0 +1,1 @@
+REVOKE r1, r2 FROM a
