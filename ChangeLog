@@ -1,3 +1,10 @@
+2026.12.11, v2.12.0
+
+feature:
+- 60fbe51 comment: add COMMENT ON support
+- e8bb902 happy-sql: merge
+- 7b35cc3 commit: modifier
+
 2026.12.09, v2.11.0
 
 feature:
