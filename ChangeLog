@@ -1,3 +1,12 @@
+2026.12.11, v2.12.2
+
+fix:
+- 2f67030 happy-sql: parser: sized and array data types in ALTER  COLUMN TYPE and RETURNS
+
+feature:
+- 897786a happy-sql: add ALTER FUNCTION support
+- 433d7d2 PREPARE
+
 2026.12.11, v2.12.1
 
 fix:
