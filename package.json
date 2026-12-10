@@ -49,7 +49,8 @@
     "#parser/clause/drop-view": "./lib/parser/visitors/clause/drop-view/drop-view.js",
     "#parser/clause/create-extension": "./lib/parser/visitors/clause/create-extension/create-extension.js",
     "#parser/clause/create-schema": "./lib/parser/visitors/clause/create-schema/create-schema.js",
-    "#parser/clause/grant": "./lib/parser/visitors/clause/grant/grant.js"
+    "#parser/clause/grant": "./lib/parser/visitors/clause/grant/grant.js",
+    "#parser/clause/merge": "./lib/parser/visitors/clause/merge/merge.js"
   },
   "scripts": {
     "test": "madrun test",
