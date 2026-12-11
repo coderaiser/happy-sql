@@ -1,0 +1,1 @@
+ALTER FUNCTION fn1() security('INVOKER')
