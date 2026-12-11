@@ -1,1 +1,1 @@
-ALTER FUNCTION fn1() leakproof()
+ALTER FUNCTION fn1() LEAKPROOF

@@ -1,1 +1,1 @@
-ALTER FUNCTION fn1() immutable()
+ALTER FUNCTION fn1() IMMUTABLE

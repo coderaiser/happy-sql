@@ -1,0 +1,1 @@
+ALTER SEQUENCE seq OWNER TO new_owner

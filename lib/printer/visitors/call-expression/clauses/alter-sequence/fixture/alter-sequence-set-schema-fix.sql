@@ -1,0 +1,1 @@
+ALTER SEQUENCE seq SET SCHEMA new_schema

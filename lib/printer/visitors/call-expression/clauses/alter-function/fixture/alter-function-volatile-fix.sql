@@ -1,1 +1,1 @@
-ALTER FUNCTION fn1() volatile()
+ALTER FUNCTION fn1() VOLATILE

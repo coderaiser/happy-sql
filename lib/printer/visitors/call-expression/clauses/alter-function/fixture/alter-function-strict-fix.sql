@@ -1,1 +1,1 @@
-ALTER FUNCTION fn1() strict()
+ALTER FUNCTION fn1() STRICT

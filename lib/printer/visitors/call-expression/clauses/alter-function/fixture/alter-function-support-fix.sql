@@ -1,1 +1,1 @@
-ALTER FUNCTION fn1() support(my_handler)
+ALTER FUNCTION fn1() SUPPORT my_handler

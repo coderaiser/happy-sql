@@ -1,0 +1,1 @@
+ALTER SEQUENCE seq RENAME TO new_seq

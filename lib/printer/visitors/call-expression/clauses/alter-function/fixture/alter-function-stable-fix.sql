@@ -1,1 +1,1 @@
-ALTER FUNCTION fn1() stable()
+ALTER FUNCTION fn1() STABLE
