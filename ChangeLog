@@ -1,3 +1,10 @@
+2026.12.11, v2.13.0
+
+feature:
+- 2cd6a3e happy-sql: add ALTER SEQUENCE support
+- 171ddd5 happy-sql: sql-parser-cst v0.48.0
+- c7ace26 happy-sql: add ALTER PROCEDURE support
+
 2026.12.11, v2.12.2
 
 fix:
