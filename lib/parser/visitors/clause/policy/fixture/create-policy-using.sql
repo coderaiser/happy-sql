@@ -1,0 +1,1 @@
+CREATE POLICY p1 ON t USING (true);
