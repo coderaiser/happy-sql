@@ -115,7 +115,7 @@
   "dependencies": {
     "@putout/babel": "^5.9.9",
     "@putout/operator-json": "^3.5.0",
-    "@putout/printer": "^18.38.1",
+    "@putout/printer": "^19.0.0",
     "just-camel-case": "^6.2.0",
     "redstd": "^1.0.2",
     "sql-parser-cst": "^0.48.0",
