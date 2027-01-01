@@ -1,3 +1,16 @@
+2027.01.01, v2.13.1
+
+fix:
+- 2b9a28c5 where: support bare boolean literal as a condition
+- 0993f1e2 alter-sequence: regenerate broken fixtures, fix stale not-supported tests
+- 3ae6406e select: handle cast_func_args and extract_func_args node shapes
+
+feature:
+- 0292526f happy-sql: @putout/type-checker
+- 9c7bb933 happy-sql: @putout/test v16.1.0
+- 0f6f4f91 happy-sql: @putout/printer v19.0.0
+- 2d95ab7b alter-function: add behavior, security, cost, rows, support, and parameter clauses
+
 2026.12.11, v2.13.0
 
 feature:
