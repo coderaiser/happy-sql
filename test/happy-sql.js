@@ -1135,24 +1135,59 @@ test('happy-sql: roundtrip: attach database', (t) => {
     t.end();
 });
 
-const jsonRoundTripCases = [
-    ['arrow', `SELECT data -> 'name'\nFROM users`],
-    ['double-arrow', `SELECT data ->> 'name'\nFROM users`],
-    ['has-key', `SELECT *\nFROM users\nWHERE data ? 'email'`],
-    ['contains', `SELECT *\nFROM users\nWHERE data @> '{"name":"x"}'`],
-    ['has-any-key', `SELECT *\nFROM users\nWHERE data ?| ARRAY['email', 'name']`],
-    ['key-exists', `SELECT *\nFROM users\nWHERE data ?? 'email'`],
-];
+test('happy-sql: round-trip: json operators: arrow', (t) => {
+    const sql = `SELECT data -> 'name'\nFROM users`;
+    const result = convertJsToSql(convertSqlToJs(sql));
+    const expected = `${sql}\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});
 
-for (const [name, sql] of jsonRoundTripCases)
-    test(`happy-sql: round-trip: json operators: ${name}`, (t) => {
-        const result = convertJsToSql(convertSqlToJs(sql));
-        
-        const expected = `${sql}\n`;
-        
-        t.equal(result, expected);
-        t.end();
-    });
+test('happy-sql: round-trip: json operators: double-arrow', (t) => {
+    const sql = `SELECT data ->> 'name'\nFROM users`;
+    const result = convertJsToSql(convertSqlToJs(sql));
+    const expected = `${sql}\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});
+
+test('happy-sql: round-trip: json operators: has-key', (t) => {
+    const sql = `SELECT *\nFROM users\nWHERE data ? 'email'`;
+    const result = convertJsToSql(convertSqlToJs(sql));
+    const expected = `${sql}\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});
+
+test('happy-sql: round-trip: json operators: contains', (t) => {
+    const sql = `SELECT *\nFROM users\nWHERE data @> '{"name":"x"}'`;
+    const result = convertJsToSql(convertSqlToJs(sql));
+    const expected = `${sql}\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});
+
+test('happy-sql: round-trip: json operators: has-any-key', (t) => {
+    const sql = `SELECT *\nFROM users\nWHERE data ?| ARRAY['email', 'name']`;
+    const result = convertJsToSql(convertSqlToJs(sql));
+    const expected = `${sql}\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});
+
+test('happy-sql: round-trip: json operators: key-exists', (t) => {
+    const sql = `SELECT *\nFROM users\nWHERE data ?? 'email'`;
+    const result = convertJsToSql(convertSqlToJs(sql));
+    const expected = `${sql}\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});
 
 test('happy-sql: roundtrip: union distinct', (t) => {
     const source = montag`
